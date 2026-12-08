@@ -45,9 +45,10 @@ start:
 .PHONY: start
 
 test:
-	uv run coverage run --source='.' manage.py test
-	uv run coverage xml
-	uv run coverage report --show-missing
+	docker compose run --rm backend sh -c "\
+		uv run coverage run --source='.' manage.py test && \
+		uv run coverage xml && \
+		uv run coverage report --show-missing"
 .PHONY: test
 
 test_django:
