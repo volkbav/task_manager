@@ -21,7 +21,7 @@ fix_lint:
 
 lint:
 	uv run ruff check .
-PHONY: lint
+.PHONY: lint
 
 messages:
 	uv run django-admin makemessages -l ru
@@ -52,12 +52,14 @@ test:
 .PHONY: test
 
 test_django:
-	uv run manage.py test
+	docker compose run --rm backend sh -c "\
+		uv run manage.py test"
 .PHONY: test_django
 
 test_with_coverage:
-	uv run coverage run --source='.' manage.py test
-	uv run coverage xml
+	docker compose run --rm backend sh -c "\
+		uv run coverage run --source='.' manage.py test && \
+		uv run coverage xml"
 .PHONY: test_with_coverage
 
 docker-build:
@@ -107,8 +109,8 @@ docker-repl:
 .PHONY: docker-repl
 
 docker-test:
-	docker exec -t task_manager_dev-backend-1 sh -c ' \
-	uv run coverage run --source='.' manage.py test && \
+	docker exec -t task_manager_dev-backend-1 sh -c " \
+	uv run coverage run --source=. manage.py test && \
 	uv run coverage xml && \
-	uv run coverage report --show-missing'
+	uv run coverage report --show-missing"
 .PHONY: docker-test
