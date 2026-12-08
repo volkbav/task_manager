@@ -1,0 +1,18 @@
+stages:
+  - test
+
+test_runner:
+  stage: test
+  image: alpine:3.21
+  tags:
+    - docker
+    - linux
+
+  script:
+    - echo "GitLab Runner is working"
+    - echo "Runner hostname:"
+    - hostname
+    - echo "Current user:"
+    - whoami
+    - echo "Date:"
+    - date
