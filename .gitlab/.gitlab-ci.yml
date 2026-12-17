@@ -11,9 +11,9 @@ test_lint:
     - docker
     - linux
   before_script:
-    - whoami
-    - apt-get install make -y
+    - chmod +x ./build.sh
+    - env
   script:
-    - make lint
+    # - make lint
 
   

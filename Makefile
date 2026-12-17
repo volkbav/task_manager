@@ -52,7 +52,6 @@ docker-compose_test_django:
 		uv run manage.py test"
 .PHONY: docker-compose_test_django
 
-
 docker-log:
 	docker logs -f task_manager_dev-backend-1
 .PHONY: docker-log
