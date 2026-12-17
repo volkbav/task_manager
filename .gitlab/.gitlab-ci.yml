@@ -5,7 +5,7 @@ test_runner:
   stage: test
   image: 
     name: alpine:3.21
-    pull_policy: if-not-present
+    pull_policy: if_not_present
   tags:
     - docker
     - linux
