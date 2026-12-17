@@ -16,6 +16,9 @@ test_lint:
     - chmod +x ./build.sh
     - ./build.sh
   script:
+    - which uv || true
+    - echo "$PATH"
+    - uv --version
     - make lint
   after_script:
     - echo 'DONE'
