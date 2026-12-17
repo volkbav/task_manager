@@ -1,15 +1,17 @@
 stages:
   - test
+  - develop
 
-test_runner:
-  stage: test
+test_lint:
+  stage: 
+    - test
+    - develop
   image: 
     name: alpine:3.21
     pull_policy: if-not-present
   tags:
     - docker
     - linux
-
   script:
     - echo "GitLab Runner is working"
     - echo "Runner hostname:"
