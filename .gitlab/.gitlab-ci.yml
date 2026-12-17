@@ -15,5 +15,3 @@ test_lint:
     - env
   script:
     - echo 'finished'
-
-  
