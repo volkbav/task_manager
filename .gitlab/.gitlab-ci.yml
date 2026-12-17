@@ -3,7 +3,9 @@ stages:
 
 test_runner:
   stage: test
-  image: alpine:3.21
+  image: 
+    name: alpine:3.21
+    pull_policy: if-not-present
   tags:
     - docker
     - linux
