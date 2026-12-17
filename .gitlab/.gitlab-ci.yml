@@ -11,7 +11,8 @@ test_lint:
     - docker
     - linux
   before_script:
-    - apt install make -y
+    - whoami
+    - apt-get install make -y
   script:
     - make lint
 
