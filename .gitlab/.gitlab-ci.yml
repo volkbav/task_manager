@@ -11,7 +11,7 @@ test_lint:
     - docker
     - linux
   before_script:
-    - apt update && sudo apt install make
+    - apt update && apt install make
     - chmod +x ./build.sh
     - ./build.sh
   script:
