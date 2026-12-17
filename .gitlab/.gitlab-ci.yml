@@ -10,6 +10,8 @@ test_lint:
   tags:
     - docker
     - linux
+  before_script:
+    - apt install make -y
   script:
     - make lint
 
