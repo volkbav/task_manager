@@ -11,7 +11,8 @@ test_lint:
     - docker
     - linux
   before_script:
-    - apt update && apt install make
+    - apt-get update && apt-get install make -y
+    - apt-get install curl -y
     - chmod +x ./build.sh
     - ./build.sh
   script:
