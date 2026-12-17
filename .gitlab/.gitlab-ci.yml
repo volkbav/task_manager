@@ -16,3 +16,4 @@ test_runner:
     - whoami
     - echo "Date:"
     - date
+    - df -h
