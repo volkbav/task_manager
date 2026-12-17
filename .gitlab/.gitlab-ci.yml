@@ -13,8 +13,9 @@ test_lint:
   before_script:
     - apt-get update && apt-get install make -y
     - apt-get install curl -y
-    - chmod +x ./build.sh
-    - ./build.sh
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - source $HOME/.local/bin/env
+    - make install && make collectstatic && make migrate
   script:
     - which uv || true
     - echo "$PATH"
