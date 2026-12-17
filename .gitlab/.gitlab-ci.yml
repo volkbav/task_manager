@@ -16,4 +16,6 @@ test_lint:
     - chmod +x ./build.sh
     - ./build.sh
   script:
-    - echo 'finished'
+    - make lint
+  after_script:
+    - echo 'DONE'
