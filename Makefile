@@ -40,12 +40,18 @@ docker-beta:
   		--push .
 .PHONY: docker-beta
 
-docker-compose-test:
+docker-compose_test:
 	docker compose run --rm backend sh -c "\
 		uv run coverage run --source='.' manage.py test && \
 		uv run coverage xml && \
 		uv run coverage report --show-missing"
-.PHONY: test
+.PHONY: docker-compose_test
+
+docker-compose_test_django:
+	docker compose run --rm backend sh -c "\
+		uv run manage.py test"
+.PHONY: docker-compose_test_django
+
 
 docker-log:
 	docker logs -f task_manager_dev-backend-1
