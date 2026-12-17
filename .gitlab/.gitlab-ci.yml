@@ -5,7 +5,7 @@ stages:
 test_lint:
   stage: test
   image: 
-    name: alpine:3.21
+    name: python:3.13-slim
     pull_policy: if-not-present
   tags:
     - docker
