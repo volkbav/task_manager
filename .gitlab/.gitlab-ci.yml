@@ -12,6 +12,6 @@ test_lint:
     - linux
   before_script:
     - chmod +x ./build.sh
-    - env
+    - ./build.sh
   script:
     - echo 'finished'
