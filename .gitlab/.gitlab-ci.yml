@@ -47,15 +47,26 @@ app_test:
     - echo "--- END Tests ---"
 
 build_image:
-  image: 
-    name: docker:24.0.5-cli
   stage: build
+  image: 
+    name: docker:29.10.2-cli
+  services:
+    - docker:dind  # Enable Docker-in-Docker service to allow Docker commands inside the container
   tags:
     - docker
   needs:
     - check_lint
+  variables:
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
+  IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
+  COSIGN_YES: "true"  # Automatically confirm actions in Cosign without user interaction
+  FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
+
   before_script:
     - echo $IMAGE_URI
+    - echo $CI_COMMIT_SHORT_SHA
+    - echo $CI_REGISTRY_IMAGE:$IMAGE_TAG
+    - env
   script:
     - docker build -t task_manager .
     - docker images
