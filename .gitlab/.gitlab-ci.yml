@@ -29,6 +29,8 @@ app_test:
     pull_policy: if-not-present
   tags:
     - linux
+  needs:
+    - check_lint
   before_script:
     - apt-get update && apt-get install make -y
     - apt-get install curl -y
