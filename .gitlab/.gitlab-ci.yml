@@ -1,9 +1,13 @@
 default:
   image: 
-    name: docker:24.0.5-cli
+    name: python:3.13-slim
     pull_policy: if-not-present
   before_script:
-    - docker info
+    - apt-get update && apt-get install make -y
+    - apt-get install curl -y
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - source $HOME/.local/bin/env
+  
 
 
 stages:
@@ -19,11 +23,7 @@ check_lint:
   tags:
     - docker
     - linux
-  before_script:
-    - apt-get update && apt-get install make -y
-    - apt-get install curl -y
-    - curl -LsSf https://astral.sh/uv/install.sh | sh
-    - source $HOME/.local/bin/env
+  
   script:
     - echo "--- BEGIN Check linter ---"
     - make lint
@@ -41,10 +41,6 @@ app_test:
   needs:
     - check_lint
   before_script:
-    - apt-get update && apt-get install make -y
-    - apt-get install curl -y
-    - curl -LsSf https://astral.sh/uv/install.sh | sh
-    - source $HOME/.local/bin/env
     - make install 
   script:
     - echo "--- BEGIN Tests ---"
@@ -52,11 +48,15 @@ app_test:
     - echo "--- END Tests ---"
 
 build_image:
+  image: 
+    name: docker:24.0.5-cli
   stage: build
   tags:
     - docker
   needs:
     - check_lint
+  before_script:
+    - docker info
   script:
     - docker build -t my-docker-image .
     - docker images
