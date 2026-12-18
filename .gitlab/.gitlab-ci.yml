@@ -17,8 +17,8 @@ app_test:
     - source $HOME/.local/bin/env
     - cp ./docker_compose/env_dev_no_docker .env
     - make install 
-    - make collectstatic 
-    - make migrate
+    # - make collectstatic 
+    # - make migrate
   script:
     - echo "--- BEGIN Check linter ---"
     - make lint
@@ -28,3 +28,4 @@ app_test:
     - echo "--- END Tests ---"
   after_script:
     - echo 'DONE'
+
