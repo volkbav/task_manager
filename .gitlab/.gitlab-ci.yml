@@ -61,6 +61,7 @@ build_image:
     COSIGN_YES: "true"  # Automatically confirm actions in Cosign without user interaction
     FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
   before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
     - echo "$IMAGE_URI"
   script:
     - docker build --pull -t "$IMAGE_URI" .
