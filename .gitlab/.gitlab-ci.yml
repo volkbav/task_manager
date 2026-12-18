@@ -61,11 +61,12 @@ build_image:
     COSIGN_YES: "true"  # Automatically confirm actions in Cosign without user interaction
     FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
   before_script:
-    - echo "IMAGE_URI"
+    - echo "$IMAGE_URI"
   script:
     - docker build --pull -t "$IMAGE_URI" .
     - docker images
     - docker ps
+    # - docker push "$IMAGE_URI"
   after_script:
     - docker rmi "$IMAGE_URI"
 
