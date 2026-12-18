@@ -2,7 +2,7 @@ stages:
   - test
   - develop
 
-test_lint:
+app_test:
   stage: test
   image: 
     name: python:3.13-slim
@@ -15,11 +15,15 @@ test_lint:
     - apt-get install curl -y
     - curl -LsSf https://astral.sh/uv/install.sh | sh
     - source $HOME/.local/bin/env
-    - make install && make collectstatic && make migrate
+    - make install
+    - make make collectstatic
+    - make migrate
   script:
-    - which uv || true
-    - echo "$PATH"
-    - uv --version
+    - echo "--- BEGIN Check linter ---"
     - make lint
+    - echo "--- END Check linter ---"
+    - echo "--- BEGIN Tests ---"
+    - make test
+    - echo "--- END Tests ---"
   after_script:
     - echo 'DONE'
