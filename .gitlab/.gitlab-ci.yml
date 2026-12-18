@@ -66,7 +66,7 @@ build_image:
     - docker build --pull -t "$IMAGE_URI" .
     - docker images
     - docker ps
-    # - docker push "$IMAGE_URI"
+    - docker push "$IMAGE_URI"
   after_script:
     - docker rmi "$IMAGE_URI"
 
