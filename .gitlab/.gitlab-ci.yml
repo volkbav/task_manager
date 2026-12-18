@@ -55,7 +55,8 @@ build_image:
   needs:
     - check_lint
   before_script:
-    - docker info
+    - echo $IMAGE_URI
   script:
-    - docker build -t my-docker-image .
+    - docker build -t task_manager .
     - docker images
+
