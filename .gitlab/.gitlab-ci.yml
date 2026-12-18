@@ -36,7 +36,7 @@ app_test:
     - apt-get install curl -y
     - curl -LsSf https://astral.sh/uv/install.sh | sh
     - source $HOME/.local/bin/env
-    - cp ./docker_compose/env_dev_no_docker .env
+    # - cp ./docker_compose/env_dev_no_docker .env
     - make install 
     # - make collectstatic 
     # - make migrate
@@ -44,7 +44,7 @@ app_test:
     - echo "--- BEGIN Tests ---"
     - make test
     - echo "--- END Tests ---"
-  after_script:
-    - echo 'DONE'
+
+
 
 
