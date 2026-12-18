@@ -46,29 +46,46 @@ app_test:
     - make test
     - echo "--- END Tests ---"
 
-create_image:
+# build_image:
+#   stage: build
+#   image: 
+#     name: python:3.13-slim
+#     pull_policy: if-not-present
+#   tags:
+#     - docker
+#   needs:
+#     - check_lint
+#   before_script:
+#     - apt-get update && apt-get install make -y
+#     - apt-get install curl -y
+#     - curl -LsSf https://astral.sh/uv/install.sh | sh
+#     - source $HOME/.local/bin/env
+#     # - cp ./docker_compose/env_dev_no_docker .env
+#     - make install 
+#     # - make collectstatic 
+#     # - make migrate
+#   script:
+#     - echo "--- BEGIN Tests ---"
+#     - make test
+#     - echo "--- END Tests ---"
+
+build-rootless:
+  image:
+    name: moby/buildkit:rootless
+    entrypoint: [""]
   stage: build
-  image: 
-    name: python:3.13-slim
-    pull_policy: if-not-present
   tags:
     - docker
-  needs:
-    - check_lint
+  variables:
+    BUILDKITD_FLAGS: --oci-worker-no-process-sandbox
   before_script:
-    - apt-get update && apt-get install make -y
-    - apt-get install curl -y
-    - curl -LsSf https://astral.sh/uv/install.sh | sh
-    - source $HOME/.local/bin/env
-    # - cp ./docker_compose/env_dev_no_docker .env
-    - make install 
-    # - make collectstatic 
-    # - make migrate
+    - mkdir -p ~/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > ~/.docker/config.json
   script:
-    - echo "--- BEGIN Tests ---"
-    - make test
-    - echo "--- END Tests ---"
-
-
-
+    - |
+      buildctl-daemonless.sh build \
+        --local context=. \
+        --local dockerfile=. \
+        --opt platform=linux/amd64,linux/arm64 \
+        --output type=image,name=$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA,push=true
 
