@@ -22,7 +22,6 @@ check_lint:
   tags:
     - docker
     - linux
-  
   script:
     - echo "--- BEGIN Check linter ---"
     - make lint
@@ -39,8 +38,6 @@ app_test:
     - linux
   needs:
     - check_lint
-  # before_script:
-    
   script:
     - echo "--- BEGIN Tests ---"
     - make test
