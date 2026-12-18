@@ -2,7 +2,7 @@ stages:
   - test
   - develop
 
-app_test:
+check_lint:
   stage: test
   image: 
     name: python:3.13-slim
@@ -15,17 +15,34 @@ app_test:
     - apt-get install curl -y
     - curl -LsSf https://astral.sh/uv/install.sh | sh
     - source $HOME/.local/bin/env
+  script:
+    - echo "--- BEGIN Check linter ---"
+    - make lint
+    - echo "--- END Check linter ---"
+  after_script:
+    - echo 'DONE'
+
+app_test:
+  stage: test
+  image: 
+    name: python:3.13-slim
+    pull_policy: if-not-present
+  tags:
+    - linux
+  before_script:
+    - apt-get update && apt-get install make -y
+    - apt-get install curl -y
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - source $HOME/.local/bin/env
     - cp ./docker_compose/env_dev_no_docker .env
     - make install 
     # - make collectstatic 
     # - make migrate
   script:
-    - echo "--- BEGIN Check linter ---"
-    - make lint
-    - echo "--- END Check linter ---"
     - echo "--- BEGIN Tests ---"
     - make test
     - echo "--- END Tests ---"
   after_script:
     - echo 'DONE'
+
 
