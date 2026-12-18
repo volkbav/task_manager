@@ -64,7 +64,7 @@ build_image:
     FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
 
   script:
-    - docker build -t task_manager .
+    - docker build --pull -t "$IMAGE_URI" .
     - docker images
     - docker ps
   # after_script:
