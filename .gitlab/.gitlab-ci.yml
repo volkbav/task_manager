@@ -62,7 +62,8 @@ build_image:
     IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
     COSIGN_YES: "true"  # Automatically confirm actions in Cosign without user interaction
     FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
-
+  before_script:
+    - echo "IMAGE_URI"
   script:
     - docker build --pull -t "$IMAGE_URI" .
     - docker images
