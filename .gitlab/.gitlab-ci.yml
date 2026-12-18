@@ -50,7 +50,7 @@ build_image:
   stage: build
   image: 
     name: docker:29.10.2-cli
-    # pull_policy: if-not-present
+    pull_policy: if-not-present
   services:
     - docker:dind  # Enable Docker-in-Docker service to allow Docker commands inside the container
   tags:
