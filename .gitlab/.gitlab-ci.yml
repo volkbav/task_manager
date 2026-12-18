@@ -7,8 +7,7 @@ default:
     - apt-get install curl -y
     - curl -LsSf https://astral.sh/uv/install.sh | sh
     - source $HOME/.local/bin/env
-  
-
+    - make install 
 
 stages:
   - test
@@ -17,8 +16,8 @@ stages:
 
 check_lint:
   stage: test
-  image: 
-    name: python:3.13-slim
+  # image: 
+  #   name: python:3.13-slim
     # pull_policy: if-not-present
   tags:
     - docker
@@ -33,15 +32,15 @@ check_lint:
 
 app_test:
   stage: test
-  image: 
-    name: python:3.13-slim
+  # image: 
+  #   name: python:3.13-slim
     # pull_policy: if-not-present
   tags:
     - linux
   needs:
     - check_lint
-  before_script:
-    - make install 
+  # before_script:
+    
   script:
     - echo "--- BEGIN Tests ---"
     - make test
