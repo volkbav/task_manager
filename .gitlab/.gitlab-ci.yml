@@ -1,6 +1,7 @@
 stages:
   - test
-  - develop
+  - build
+  - deploy
 
 check_lint:
   stage: test
@@ -29,6 +30,29 @@ app_test:
     pull_policy: if-not-present
   tags:
     - linux
+  needs:
+    - check_lint
+  before_script:
+    - apt-get update && apt-get install make -y
+    - apt-get install curl -y
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - source $HOME/.local/bin/env
+    # - cp ./docker_compose/env_dev_no_docker .env
+    - make install 
+    # - make collectstatic 
+    # - make migrate
+  script:
+    - echo "--- BEGIN Tests ---"
+    - make test
+    - echo "--- END Tests ---"
+
+create_image:
+  stage: build
+  image: 
+    name: python:3.13-slim
+    pull_policy: if-not-present
+  tags:
+    - docker
   needs:
     - check_lint
   before_script:
