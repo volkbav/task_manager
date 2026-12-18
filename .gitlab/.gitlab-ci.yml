@@ -55,8 +55,6 @@ build_image:
     - docker:dind  # Enable Docker-in-Docker service to allow Docker commands inside the container
   tags:
     - docker
-  # needs:
-  #   - check_lint
   variables:
     IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
     IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
@@ -69,5 +67,5 @@ build_image:
     - docker images
     - docker ps
   after_script:
-    - docker rmi bc21487101ae 21d8477f7dcd cc8dfc3346c6 13e787938caa 0d706fe3ed56 dd4bdffa4567 168d3a5d10f e7efd8f5d8f3 e264a199a071
+    - docker rmi "$IMAGE_URI"
 
