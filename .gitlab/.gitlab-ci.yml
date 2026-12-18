@@ -10,8 +10,8 @@ default:
     - make install 
 
 stages:
+  - build  # не забудь перенести после test
   - test
-  - build
   - deploy
 
 check_lint:
@@ -52,7 +52,7 @@ build_image:
     name: docker:29.10.2-cli
     pull_policy: if-not-present
   services:
-    - docker:dind  # Enable Docker-in-Docker service to allow Docker commands inside the container
+    - docker:29.10.2-dind  # Enable Docker-in-Docker service to allow Docker commands inside the container
   tags:
     - docker
   variables:
