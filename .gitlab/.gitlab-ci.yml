@@ -82,8 +82,8 @@ app_deploy:
     pull_policy: if-not-present
   tags:
     - linux
-  needs:
-    - build_image
+  # needs:
+  #   - build_image
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
   
