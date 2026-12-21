@@ -91,7 +91,17 @@ app_deploy:
     - apk add --no-cache openssh-client
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
+
+    - echo "Checking source private key..."
+    - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
+    - echo "Source private key is valid"
+
     - cp "$SSH_PRIVATE_KEY" ~/.ssh/deploy_ed25519
+
+    - echo "Checking copied private key..."
+    - ssh-keygen -y -f ~/.ssh/deploy_ed25519 > /dev/null
+    - echo "Copied private key is valid"
+
     - chmod 600 ~/.ssh/deploy_ed25519
     - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
