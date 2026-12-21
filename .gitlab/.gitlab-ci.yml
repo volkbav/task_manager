@@ -93,6 +93,12 @@ app_deploy:
   - chmod 700 ~/.ssh
 
   - chmod 600 "$SSH_PRIVATE_KEY"
+
+  - echo "SSH_PRIVATE_KEY file:"
+  - ls -l "$SSH_PRIVATE_KEY"
+  - head -n 2 "$SSH_PRIVATE_KEY" | cat -A
+  - tail -n 2 "$SSH_PRIVATE_KEY" | cat -A
+
   - echo "Checking source private key..."
   - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
   - echo "Source private key is valid"
