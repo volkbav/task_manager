@@ -4,7 +4,7 @@ SECRET_KEY=your_secret_keys
 
 # --- For production ---
 # расположение сервера (локальная сеть/интернет)
-ERVER_LOCATION=public
+SERVER_LOCATION=public
 #                └── private - сервер расположен в доверенной сети
 #                └── public - сервер расположен в публичной сети
 
@@ -43,3 +43,7 @@ ALLOWED_HOSTS=example.com,www.example.com
 # Сайт имеет ssl сертификат и трафик идет через https
 # Допустимые значения: 1, True, true, yes, y, on
 # SSL=True
+
+DEBUG=False
+
+IMAGE_TAG=latest
