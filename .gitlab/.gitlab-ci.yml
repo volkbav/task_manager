@@ -41,38 +41,38 @@ stages:
 #     - echo "--- END Tests ---"
 
 
-# build_image:
-#   stage: build
-#   image: 
-#     name: docker:29.10.2-cli
-#     pull_policy: if-not-present
-#   services:
-#     - name: docker:29.10.2-dind
-#       pull_policy: if-not-present
-#   tags:
-#     - docker
-#   variables:
-#     IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
-#     IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
-#     IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
-#   rules:
-#     - if: '$CI_COMMIT_BRANCH == "main"'
+build_image:
+  stage: build
+  image: 
+    name: docker:29.10.2-cli
+    pull_policy: if-not-present
+  services:
+    - name: docker:29.10.2-dind
+      pull_policy: if-not-present
+  tags:
+    - docker
+  variables:
+    IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
+    IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
+    IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
   
-#   before_script:
-#     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
-#     - echo "$IMAGE_URI"
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - echo "$IMAGE_URI"
   
-#   script:
-#     - docker build --pull -t "$IMAGE_URI" .
-#     - docker tag "$IMAGE_URI" "$IMAGE_LATEST"
-#     - docker images
-#     - docker ps
-#     - docker push "$IMAGE_URI"
-#     - docker push "$IMAGE_LATEST"
+  script:
+    - docker build --pull -t "$IMAGE_URI" .
+    - docker tag "$IMAGE_URI" "$IMAGE_LATEST"
+    - docker images
+    - docker ps
+    - docker push "$IMAGE_URI"
+    - docker push "$IMAGE_LATEST"
   
-#   after_script:
-#     - docker rmi "$IMAGE_URI"
-#     - docker rmi "$IMAGE_LATEST"
+  after_script:
+    - docker rmi "$IMAGE_URI"
+    - docker rmi "$IMAGE_LATEST"
 
 
 app_deploy:
@@ -82,8 +82,8 @@ app_deploy:
     pull_policy: if-not-present
   tags:
     - linux
-  # needs:
-  #   - build_image
+  needs:
+    - build_image
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
   
@@ -94,7 +94,7 @@ app_deploy:
 
   - chmod 600 "$SSH_PRIVATE_KEY"
 
-  - sha256sum "$SSH_PRIVATE_KEY"
+  # - sha256sum "$SSH_PRIVATE_KEY"
 
   - echo "SSH_PRIVATE_KEY file:"
   - ls -l "$SSH_PRIVATE_KEY"
