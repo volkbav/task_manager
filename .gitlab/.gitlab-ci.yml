@@ -50,7 +50,7 @@ build_image:
     pull_policy: if-not-present
   services:
     - name: docker:29.10.2-dind
-    - pull_policy: if-not-present
+      pull_policy: if-not-present
   tags:
     - docker
   variables:
@@ -69,4 +69,5 @@ build_image:
     - docker push "$IMAGE_URI"
   after_script:
     - docker rmi "$IMAGE_URI"
+    - docker rmi "$IMAGE_URI" $CI_REGISTRY_IMAGE:latest
 
