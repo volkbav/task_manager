@@ -62,6 +62,7 @@ build_image:
     - echo "$IMAGE_URI"
   script:
     - docker build --pull -t "$IMAGE_URI" .
+    - docker tag "$IMAGE_URI" $CI_REGISTRY_IMAGE:latest
     - docker images
     - docker ps
     - docker push "$IMAGE_URI"
