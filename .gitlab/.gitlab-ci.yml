@@ -11,7 +11,7 @@ default:
 
 stages:
   - test
-  - build  # не забудь перенести после test
+  - build  
   - deploy
 
 check_lint:
@@ -59,6 +59,8 @@ build_image:
     IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
     # COSIGN_YES: "true"  # Automatically confirm actions in Cosign without user interaction
     # FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
     - echo "$IMAGE_URI"
@@ -73,3 +75,31 @@ build_image:
     - docker rmi "$IMAGE_URI"
     - docker rmi "$IMAGE_LATEST"
 
+
+app_deploy:
+  stage: deploy
+  image:
+    name: alpine:latest
+    pull_policy: if-not-present
+  tags:
+    - linux
+  needs:
+    - build_image
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - cp "$SSH_PRIVATE_KEY" ~/.ssh/deploy_ed25519
+    - chmod 600 ~/.ssh/deploy_ed25519
+    - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - >
+      ssh -i ~/.ssh/deploy_ed25519
+      -o StrictHostKeyChecking=yes
+      "$PRODUCTION_USER@$PRODUCTION_HOST"
+      "sudo -n /usr/local/sbin/deploy-taskmanager $CI_COMMIT_SHORT_SHA"
+  after_script:
+    - rm -f ~/.ssh/deploy_ed25519
