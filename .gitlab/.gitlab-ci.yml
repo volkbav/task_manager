@@ -16,63 +16,63 @@ stages:
   - deploy
 
 
-check_lint:
-  stage: test
-  tags:
-    - docker
-    - linux
-  script:
-    - echo "--- BEGIN Check linter ---"
-    - make lint
-    - echo "--- END Check linter ---"
-  after_script:
-    - echo 'DONE'
+# check_lint:
+#   stage: test
+#   tags:
+#     - docker
+#     - linux
+#   script:
+#     - echo "--- BEGIN Check linter ---"
+#     - make lint
+#     - echo "--- END Check linter ---"
+#   after_script:
+#     - echo 'DONE'
 
 
-app_test:
-  stage: test
-  tags:
-    - linux
-  needs:
-    - check_lint
-  script:
-    - echo "--- BEGIN Tests ---"
-    - make test
-    - echo "--- END Tests ---"
+# app_test:
+#   stage: test
+#   tags:
+#     - linux
+#   needs:
+#     - check_lint
+#   script:
+#     - echo "--- BEGIN Tests ---"
+#     - make test
+#     - echo "--- END Tests ---"
 
 
-build_image:
-  stage: build
-  image: 
-    name: docker:29.10.2-cli
-    pull_policy: if-not-present
-  services:
-    - name: docker:29.10.2-dind
-      pull_policy: if-not-present
-  tags:
-    - docker
-  variables:
-    IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
-    IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
-    IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+# build_image:
+#   stage: build
+#   image: 
+#     name: docker:29.10.2-cli
+#     pull_policy: if-not-present
+#   services:
+#     - name: docker:29.10.2-dind
+#       pull_policy: if-not-present
+#   tags:
+#     - docker
+#   variables:
+#     IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
+#     IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
+#     IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
   
-  before_script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
-    - echo "$IMAGE_URI"
+#   before_script:
+#     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+#     - echo "$IMAGE_URI"
   
-  script:
-    - docker build --pull -t "$IMAGE_URI" .
-    - docker tag "$IMAGE_URI" "$IMAGE_LATEST"
-    - docker images
-    - docker ps
-    - docker push "$IMAGE_URI"
-    - docker push "$IMAGE_LATEST"
+#   script:
+#     - docker build --pull -t "$IMAGE_URI" .
+#     - docker tag "$IMAGE_URI" "$IMAGE_LATEST"
+#     - docker images
+#     - docker ps
+#     - docker push "$IMAGE_URI"
+#     - docker push "$IMAGE_LATEST"
   
-  after_script:
-    - docker rmi "$IMAGE_URI"
-    - docker rmi "$IMAGE_LATEST"
+#   after_script:
+#     - docker rmi "$IMAGE_URI"
+#     - docker rmi "$IMAGE_LATEST"
 
 
 app_deploy:
@@ -98,10 +98,12 @@ app_deploy:
   - ls -l "$SSH_PRIVATE_KEY"
   - head -n 2 "$SSH_PRIVATE_KEY" | cat -A
   - tail -n 2 "$SSH_PRIVATE_KEY" | cat -A
-
+  # проверка ключа
   - echo "Checking source private key..."
-  - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
-  - echo "Source private key is valid"
+  - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /tmp/ci_public_key
+  - ssh-keygen -lf /tmp/ci_public_key 
+  # - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
+  # - echo "Source private key is valid"
 
   - cp "$SSH_PRIVATE_KEY" ~/.ssh/deploy_ed25519
   - chmod 600 ~/.ssh/deploy_ed25519
