@@ -16,7 +16,8 @@ db.sqlite3
 # если есть папка с загруженными файлами        
 media/
 # если collectstatic кладёт файлы сюда
-staticfiles/   
+staticfiles/  
+static/ 
 certbot/
 
 # OS file
