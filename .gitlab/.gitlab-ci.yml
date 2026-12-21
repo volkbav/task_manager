@@ -9,16 +9,15 @@ default:
     - source $HOME/.local/bin/env
     - make install 
 
+
 stages:
   - test
   - build  
   - deploy
 
+
 check_lint:
   stage: test
-  # image: 
-  #   name: python:3.13-slim
-    # pull_policy: if-not-present
   tags:
     - docker
     - linux
@@ -29,11 +28,9 @@ check_lint:
   after_script:
     - echo 'DONE'
 
+
 app_test:
   stage: test
-  # image: 
-  #   name: python:3.13-slim
-    # pull_policy: if-not-present
   tags:
     - linux
   needs:
@@ -42,6 +39,7 @@ app_test:
     - echo "--- BEGIN Tests ---"
     - make test
     - echo "--- END Tests ---"
+
 
 build_image:
   stage: build
@@ -57,8 +55,6 @@ build_image:
     IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
     IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
     IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
-    # COSIGN_YES: "true"  # Automatically confirm actions in Cosign without user interaction
-    # FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
   before_script:
