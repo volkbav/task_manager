@@ -57,9 +57,11 @@ build_image:
     IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+  
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
     - echo "$IMAGE_URI"
+  
   script:
     - docker build --pull -t "$IMAGE_URI" .
     - docker tag "$IMAGE_URI" "$IMAGE_LATEST"
@@ -67,6 +69,7 @@ build_image:
     - docker ps
     - docker push "$IMAGE_URI"
     - docker push "$IMAGE_LATEST"
+  
   after_script:
     - docker rmi "$IMAGE_URI"
     - docker rmi "$IMAGE_LATEST"
@@ -83,6 +86,7 @@ app_deploy:
     - build_image
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+  
   before_script:
   - apk add --no-cache openssh-client
   - mkdir -p ~/.ssh
@@ -108,11 +112,13 @@ app_deploy:
 
   - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
   - chmod 644 ~/.ssh/known_hosts
+  
   script:
     - >
       ssh -i ~/.ssh/deploy_ed25519
       -o StrictHostKeyChecking=yes
       "$PRODUCTION_USER@$PRODUCTION_HOST"
       "sudo -n /usr/local/sbin/deploy-taskmanager $CI_COMMIT_SHORT_SHA"
+  
   after_script:
     - rm -f ~/.ssh/deploy_ed25519
