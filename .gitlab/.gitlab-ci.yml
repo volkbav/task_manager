@@ -56,6 +56,7 @@ build_image:
   variables:
     IMAGE_TAG: $CI_COMMIT_SHORT_SHA  # Use the commit short SHA as the image tag
     IMAGE_URI: $CI_REGISTRY_IMAGE:$IMAGE_TAG  # Construct the full image URI with the registry, project path, and tag
+    IMAGE_LATEST: $CI_REGISTRY_IMAGE:latest
     # COSIGN_YES: "true"  # Automatically confirm actions in Cosign without user interaction
     # FF_SCRIPT_SECTIONS: "true"  # Enables GitLab's CI script sections for better multi-line script output
   before_script:
@@ -63,11 +64,12 @@ build_image:
     - echo "$IMAGE_URI"
   script:
     - docker build --pull -t "$IMAGE_URI" .
-    - docker tag "$IMAGE_URI" $CI_REGISTRY_IMAGE:latest
+    - docker tag "$IMAGE_URI" "$IMAGE_LATEST"
     - docker images
     - docker ps
     - docker push "$IMAGE_URI"
+    - docker push "$IMAGE_LATEST"
   after_script:
     - docker rmi "$IMAGE_URI"
-    - docker rmi "$IMAGE_URI" $CI_REGISTRY_IMAGE:latest
+    - docker rmi "$IMAGE_LATEST"
 
