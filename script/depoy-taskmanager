@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+
+IMAGE_TAG="${1:-}"
+
+# Проверяем формат тега
+if [[ ! "$IMAGE_TAG" =~ ^[0-9a-f]{8}$ ]]; then
+    echo "Error: invalid image tag"
+    exit 1
+fi
+
+cd /home/alex/taskmanager
+
+# Скачиваем нужную версию приложения
+IMAGE_TAG="$IMAGE_TAG" docker compose pull backend
+
+# Обновляем только backend
+IMAGE_TAG="$IMAGE_TAG" docker compose up -d --no-build backend
+
+echo "Deployment completed: $IMAGE_TAG"
